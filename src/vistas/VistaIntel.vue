@@ -10,6 +10,7 @@ const CANALES: [string, string][] = [
   ['YouTube', 'https://www.youtube.com/@fundogstudios'], ['X', 'https://x.com/FDForeverWinter'],
 ];
 const q = ref('');
+const campo = ref<HTMLInputElement>();
 const resultados = ref<string[] | null>(null);
 const cargando = ref(false);
 const error = ref('');
@@ -20,6 +21,7 @@ async function buscar() {
   if (!s) { resultados.value = null; cargando.value = false; error.value = ''; return; }
   cargando.value = true; error.value = '';
   alPrincipio();
+  campo.value?.blur(); // cierra el teclado, que taparía los resultados
   try { const r = await buscaPaginas(s); if (mio === turno) resultados.value = r; }
   catch (e) { if (mio === turno) { resultados.value = null; error.value = mensajeError(e); } }
   finally { if (mio === turno) cargando.value = false; }
@@ -45,7 +47,7 @@ function borrar() {
 
 <template>
   <section>
-    <header class="cabecera"><form role="search" @submit.prevent="buscar"><input v-model="q" class="buscador" type="search" enterkeyhint="search" autocomplete="off" :placeholder="t('buscaWiki')" :aria-label="t('wiki')" /></form></header>
+    <header class="cabecera"><form role="search" @submit.prevent="buscar"><input ref="campo" v-model="q" class="buscador" type="search" enterkeyhint="search" autocomplete="off" :placeholder="t('buscaWiki')" :aria-label="t('wiki')" /></form></header>
     <p v-if="cargando" role="status" class="dato">{{ t('buscando') }}</p>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <ul v-if="resultados" class="lista"><li v-for="r in resultados" :key="r"><button class="fila" @click="abrir('articulo', r)"><b>{{ r }}</b></button></li><li v-if="!resultados.length" class="vacio">{{ t('sinWiki') }}</li></ul>

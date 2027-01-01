@@ -163,12 +163,15 @@ describe('pestañas', () => {
     const envia = () => d.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
     const sube = vi.spyOn(d.querySelector('main')!, 'scrollTo');
     pide.mockResolvedValue({ status: 200, data: { query: { search: [{ title: 'Europan Mech' }] } } });
-    await escribe(q, 'mech'); expect(sube).not.toHaveBeenCalled();
+    q.focus(); await escribe(q, 'mech'); expect(sube).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(q);
     envia(); await asienta();
+    expect(document.activeElement).not.toBe(q); // teclado cerrado
     expect(sube).toHaveBeenCalledWith(0, 0);
     expect(boton(d, 'Europan Mech')).toBeTruthy();
     await escribe(q, 'mec'); expect(boton(d, 'Europan Mech')).toBeTruthy();
-    await escribe(q, ''); await asienta(); expect(() => boton(d, 'Europan Mech')).toThrow();
+    q.focus(); await escribe(q, ''); await asienta(); expect(() => boton(d, 'Europan Mech')).toThrow();
+    expect(document.activeElement).toBe(q); // al vaciar se sigue escribiendo
     pide.mockResolvedValue({ status: 503, data: '' });
     await escribe(q, 'mech'); envia(); await asienta(); expect(d.querySelector('.error')).toBeTruthy();
     await escribe(q, ''); await asienta(); expect(d.querySelector('.error')).toBeNull();

@@ -1,6 +1,6 @@
 {
   "name": "forever-winter-assistant",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Unofficial, non-profit fan guide for The Forever Winter (Android)",
   "scripts": {
     "dev": "vite",
