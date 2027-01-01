@@ -156,6 +156,42 @@ describe('pestañas', () => {
     await busca('mech'); expect(d.textContent).toContain('refused');
     expect(avisos).toEqual([]); fin();
   });
+  it('intel: buscar sube al principio; vaciar el buscador quita resultados, error y búsqueda en curso', async () => {
+    e.ir('intel');
+    const { d, fin } = app(App); await asienta();
+    const q = d.querySelector<HTMLInputElement>('input[type=search]')!;
+    const envia = () => d.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    const sube = vi.spyOn(d.querySelector('main')!, 'scrollTo');
+    pide.mockResolvedValue({ status: 200, data: { query: { search: [{ title: 'Europan Mech' }] } } });
+    await escribe(q, 'mech'); expect(sube).not.toHaveBeenCalled();
+    envia(); await asienta();
+    expect(sube).toHaveBeenCalledWith(0, 0);
+    expect(boton(d, 'Europan Mech')).toBeTruthy();
+    await escribe(q, 'mec'); expect(boton(d, 'Europan Mech')).toBeTruthy();
+    await escribe(q, ''); await asienta(); expect(() => boton(d, 'Europan Mech')).toThrow();
+    pide.mockResolvedValue({ status: 503, data: '' });
+    await escribe(q, 'mech'); envia(); await asienta(); expect(d.querySelector('.error')).toBeTruthy();
+    await escribe(q, ''); await asienta(); expect(d.querySelector('.error')).toBeNull();
+    let llega!: (x: unknown) => void;
+    pide.mockReturnValue(new Promise((r) => (llega = r)));
+    await escribe(q, 'mech'); envia(); await nextTick();
+    await escribe(q, '');
+    llega({ status: 200, data: { query: { search: [{ title: 'Europan Mech' }] } } }); await asienta();
+    expect(() => boton(d, 'Europan Mech')).toThrow();
+    expect(d.textContent).not.toContain('Searching');
+    expect(avisos).toEqual([]); fin();
+  });
+  it.each(['objetos', 'misiones'] as const)('%s: buscar o filtrar sube al principio', async (p) => {
+    e.ir(p);
+    const { d, fin } = app(App); await asienta();
+    const sube = vi.spyOn(d.querySelector('main')!, 'scrollTo');
+    await escribe(d.querySelector('input[type=search]')!, 'a');
+    expect(sube).toHaveBeenCalledWith(0, 0);
+    sube.mockClear();
+    d.querySelectorAll<HTMLElement>('.cabecera .filtros button')[1].click(); await nextTick();
+    expect(sube).toHaveBeenCalledWith(0, 0);
+    fin();
+  });
 });
 
 describe('navegación y avisos', () => {

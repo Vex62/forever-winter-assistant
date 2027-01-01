@@ -2,7 +2,7 @@
 import Selector from '../componentes/Selector.vue';
 import Imagen from '../componentes/Imagen.vue';
 import { computed, ref, watch } from 'vue';
-import { abrir, buscarEnWiki, consejos, estado, guia } from '../estado.ts';
+import { abrir, alPrincipio, buscarEnWiki, consejos, estado, guia } from '../estado.ts';
 import { n, t, type Clave } from '../i18n/index.ts';
 import { buscar } from '../logica/buscar.ts';
 import type { Veredicto } from '../logica/guia.ts';
@@ -15,7 +15,7 @@ const filtro = ref<Filtro>('todo');
 const orden = ref<'valor' | 'densidad' | 'nombre'>('valor');
 const categoria = ref('');
 const tope = ref(50);
-watch([q, filtro, orden, categoria], () => (tope.value = 50));
+watch([q, filtro, orden, categoria], () => { tope.value = 50; alPrincipio(); });
 
 const categorias = computed(() => [...new Set(guia.value.datos.objetos.flatMap((o) => o.categorias))].sort());
 const densidad = (o: Objeto) => (o.valor !== null && o.volumen ? o.valor / o.volumen : -1);

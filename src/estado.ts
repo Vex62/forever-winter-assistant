@@ -169,6 +169,8 @@ export function ir(p: Pestana) {
   estado.pila = [];
   estado.pestana = p;
 }
+/** Sube la pestaña al principio: al buscar o filtrar, los resultados nuevos empiezan arriba. */
+export const alPrincipio = () => document.querySelector('main.vista:not(.ficha)')?.scrollTo(0, 0);
 export async function buscarEnWiki(q: string) {
   ir('intel');
   await nextTick();

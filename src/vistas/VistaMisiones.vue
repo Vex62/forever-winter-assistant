@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import MarcaFaccion from '../componentes/Faccion.vue';
 import Selector from '../componentes/Selector.vue';
 import FilaMision from '../componentes/FilaMision.vue';
-import { abrir, construidas, estado, guia, hechas } from '../estado.ts';
+import { abrir, alPrincipio, construidas, estado, guia, hechas } from '../estado.ts';
 import { t, type Clave } from '../i18n/index.ts';
 import { buscar } from '../logica/buscar.ts';
 import { estadoMision } from '../logica/guia.ts';
@@ -16,7 +16,7 @@ const q = ref('');
 const modo = ref<Modo>('ahora');
 const faccion = ref<Faccion | ''>('');
 const tope = ref(50);
-watch([q, modo, faccion], () => (tope.value = 50));
+watch([q, modo, faccion], () => { tope.value = 50; alPrincipio(); });
 
 const todas = computed(() => {
   const l = guia.value.datos.misiones.filter((m) => !faccion.value || m.faccion === faccion.value);

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import Icono from '../componentes/Icono.vue';
-import { abrir, actualizar, borrarProgreso, estado, exportar, fuera, guia, importar, marcaRuta, mensajeError, noticias, parchePendiente, restaurarDatos, version } from '../estado.ts';
+import { abrir, actualizar, alPrincipio, borrarProgreso, estado, exportar, fuera, guia, importar, marcaRuta, mensajeError, noticias, parchePendiente, restaurarDatos, version } from '../estado.ts';
 import { fecha, IDIOMAS, t } from '../i18n/index.ts';
 import { buscaPaginas, WIKI } from '../servicios/red.ts';
 
@@ -19,10 +19,12 @@ async function buscar() {
   const mio = ++turno;
   if (!s) { resultados.value = null; cargando.value = false; error.value = ''; return; }
   cargando.value = true; error.value = '';
+  alPrincipio();
   try { const r = await buscaPaginas(s); if (mio === turno) resultados.value = r; }
   catch (e) { if (mio === turno) { resultados.value = null; error.value = mensajeError(e); } }
   finally { if (mio === turno) cargando.value = false; }
 }
+watch(q, (v) => { if (!v.trim()) void buscar(); }); // al vaciarlo se van los resultados
 const atiende = () => { if (estado.buscarWiki) { q.value = estado.buscarWiki; estado.buscarWiki = ''; void buscar(); } };
 watch(() => estado.buscarWiki, atiende);
 onMounted(atiende);
