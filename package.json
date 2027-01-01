@@ -1,0 +1,36 @@
+{
+  "name": "forever-winter-assistant",
+  "version": "0.3.1",
+  "description": "Unofficial, non-profit fan guide for The Forever Winter (Android)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "vitest run",
+    "datos": "node scripts/datos.mjs",
+    "apk": "npm run build && cap sync android && node scripts/apk.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@fontsource/barlow-condensed": "^6.0.3",
+    "vue": "^3.5.49"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "jsdom": "^31.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.5"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

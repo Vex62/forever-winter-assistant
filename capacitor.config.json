@@ -1,0 +1,18 @@
+{
+  "appId": "app.fanmade.fwassistant",
+  "appName": "Forever Winter Assistant",
+  "webDir": "dist",
+  "backgroundColor": "#12100e",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  },
+  "android": {
+    "minWebViewVersion": 94
+  },
+  "server": {
+    "errorPath": "webview.html"
+  },
+  "overrideUserAgent": "FanGuideApp/1.0 (unofficial, non-commercial)"
+}

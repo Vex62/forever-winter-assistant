@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Forever Winter Assistant</string>
+    <string name="title_activity_main">Forever Winter Assistant</string>
+    <string name="package_name">app.fanmade.fwassistant</string>
+    <string name="custom_url_scheme">app.fanmade.fwassistant</string>
+</resources>

@@ -1,0 +1,27 @@
+Forever Winter Assistant — unofficial, non-profit fan project
+
+1. SOURCE CODE
+Copyright (c) 2027 the Forever Winter Assistant developers. All rights reserved
+unless the repository owner states otherwise. The code is not offered for
+commercial use.
+
+2. GUIDE DATA (src/datos/base.json and its translations in src/i18n/objetivos-es.ts)
+Adapted from The Forever Winter Wiki (https://theforeverwinter.wiki.gg), by its
+contributors, and licensed under the Creative Commons Attribution-ShareAlike 4.0
+International licence: https://creativecommons.org/licenses/by-sa/4.0/
+Changes: selected, restructured, cross-referenced and partly translated into Spanish.
+You may share and adapt this data, commercially or not, under that same licence.
+
+3. NEWS (src/datos/noticias.json)
+Official announcements (c) Fun Dog Studios, from their public Steam feed. Not
+covered by any licence granted here.
+
+4. GAME CONTENT AND TRADEMARKS
+"The Forever Winter" and all related names, characters, story and art are the
+property of Fun Dog Studios and their respective owners. No licence to them is
+granted or implied.
+
+5. NO WARRANTY
+THE APP AND ITS DATA ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE
+EXTENT PERMITTED BY LAW, THE DEVELOPERS ARE NOT LIABLE FOR ANY CLAIM OR DAMAGE
+ARISING FROM THEIR USE.

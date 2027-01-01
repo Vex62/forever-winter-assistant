@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motivo propio: etiqueta de requisa con una gota de agua a plantilla. Los huecos son reales (evenOdd), así sirve también de icono monocromo. Igual que public/icono.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#D9662B"
+        android:fillType="evenOdd"
+        android:pathData="M44,27 L64,27 L72,35 L72,46 L69,48 L71,52 L68,55 L72,59 L72,81 L45,81 L43,79 L40,81 L36,81 L36,70 L38,68 L36,65 L36,35 Z M54,31 a3,3 0 1,0 0.01,0 Z M52.7,41 C49,46 43,53.5 43,59 a11,11 0 0,0 9.7,10.5 Z M55.3,41 C59,46 65,53.5 65,59 a11,11 0 0,1 -9.7,10.5 Z M37.5,78 l4,-5 h4 l-4,5 Z M45.5,78 l4,-5 h4 l-4,5 Z M53.5,78 l4,-5 h4 l-4,5 Z M61.5,78 l4,-5 h4 l-4,5 Z" />
+</vector>

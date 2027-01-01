@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo el progreso y los ajustes; los datos de la guia se vuelven a descargar -->
+<data-extraction-rules>
+    <cloud-backup><include domain="sharedpref" path="CapacitorStorage.xml" /></cloud-backup>
+    <device-transfer><include domain="sharedpref" path="CapacitorStorage.xml" /></device-transfer>
+</data-extraction-rules>
